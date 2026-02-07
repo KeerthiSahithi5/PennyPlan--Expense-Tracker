@@ -27,27 +27,7 @@ PennyPlan is a full-stack web application designed to help users track daily exp
 - Backend: Flask (Python)
 - Database: MySQL
 - Charts: Chart.js
-
-## Project Architecture
-PennyPlan/
-├── app.py
-├── db_config.py
-├── requirements.txt
-├── templates/
-│   ├── dashboard.html
-│   ├── expenses.html
-│   ├── add_expense.html
-│   ├── set_budget.html
-│   ├── login.html
-│   └── signup.html
-├── static/
-│   ├── css/
-│   │   └── app.css
-│   └── js/
-│       └── charts.js
-
-
-
+- 
 
 ## 🧠 How the Application Works
 
