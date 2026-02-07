@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Budgets | PennyPlan</title>
+
+    <!-- Global Bolt-style CSS -->
+    <link rel="stylesheet" href="/static/css/app.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="nav-left">
+        <span class="logo">📊</span>
+        PennyPlan
+    </div>
+
+    <div class="nav-links">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/add-expense">Add Expense</a>
+        <a href="/expenses">Expenses</a>
+        <a href="/set-budget" class="active">Budgets</a>
+        <a href="#" onclick="confirmLogout()">Logout</a>
+
+    </div>
+</div>
+
+<!-- PAGE CONTENT -->
+<div class="page">
+
+    <h2>Budget Management</h2>
+    <p class="subtitle">Set and track your monthly budgets</p>
+
+    <!-- SET BUDGET CARD -->
+    <div class="card" style="margin-bottom: 24px;">
+
+        <form method="POST" class="form-grid">
+
+            <div class="form-group">
+                <label>Category</label>
+                <select name="category" required>
+                    <option>Food</option>
+                    <option>Travel</option>
+                    <option>Rent</option>
+                    <option>Shopping</option>
+                    <option>Others</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Budget Amount (₹)</label>
+                <!-- IMPORTANT FIX: step=100 -->
+                <input
+                    type="number"
+                    name="limit"
+                    step="100"
+                    min="0"
+                    value="0"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Month</label>
+                <input type="month" required>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn">
+                    💾 Set Budget
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- EXISTING BUDGETS TABLE (OPTIONAL, if you add later) -->
+    
+
+</div>
+<script>
+function confirmLogout() {
+    if (confirm("Are you sure you want to logout?")) {
+        window.location.href = "/logout";
+    }
+}
+</script>
+
+</body>
+</html>

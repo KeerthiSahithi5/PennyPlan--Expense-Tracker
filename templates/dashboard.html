@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard | PennyPlan</title>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/js/charts.js"></script>
+
+    <!-- Global Bolt-style CSS -->
+    <link rel="stylesheet" href="/static/css/app.css">
+</head>
+
+<body>
+
+<!-- NAVBAR (Bolt-style) -->
+<div class="navbar">
+    <div class="nav-left">
+        <span class="logo">📊</span>
+        PennyPlan
+    </div>
+
+    <div class="nav-links">
+        <a href="/dashboard" class="active">Dashboard</a>
+        <a href="/add-expense">Add Expense</a>
+        <a href="/expenses">Expenses</a>
+        <a href="/set-budget">Budgets</a>
+        <a href="#" onclick="confirmLogout()">Logout</a>
+
+    </div>
+</div>
+
+<!-- PAGE CONTENT -->
+<div class="page">
+
+    <h2 class="page-title">Dashboard</h2>
+    <p class="page-subtitle">
+    Welcome back, <strong>{{ name }}</strong>! Here’s an overview of your expenses.
+    </p>
+
+
+    <div class="stack">
+
+        <!-- Budget Alerts -->
+        <div class="card">
+            <h3>Budget Alerts (Current Month)</h3>
+
+            {% if alerts %}
+                <p class="danger-text">⚠ Limits Exceeded</p>
+                <ul>
+                    {% for a in alerts %}
+                    <li>
+                        <strong>{{ a.category }}</strong> —
+                        ₹{{ a.spent }} / ₹{{ a.limit }}
+                    </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="success-text">✅ All budgets are within limits</p>
+            {% endif %}
+        </div>
+
+        <!-- Monthly Expense Chart -->
+        <div class="card">
+            <h3>Monthly Expense Trend</h3>
+
+            <!-- Month Dropdown -->
+            <div class="filter-row">
+                <label for="monthSelect">Month</label>
+                <select id="monthSelect" onchange="reloadCharts()">
+                    <option value="all">All</option>
+                    {% for m in months %}
+                        <option value="{{ m }}">{{ m }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="chart-box">
+                <canvas id="monthlyChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Category Chart -->
+        <div class="card">
+            <h3>Category-wise Spending</h3>
+
+            <div class="chart-box">
+                <canvas id="categoryChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+<script>
+function confirmLogout() {
+    if (confirm("Are you sure you want to logout?")) {
+        window.location.href = "/logout";
+    }
+}
+</script>
+
+
+</body>
+</html>

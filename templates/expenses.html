@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expenses | PennyPlan</title>
+
+    <!-- Global Bolt-style CSS -->
+    <link rel="stylesheet" href="/static/css/app.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="nav-left">
+        <span class="logo">📊</span>
+        PennyPlan
+    </div>
+
+    <div class="nav-links">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/add-expense">Add Expense</a>
+        <a href="/expenses" class="active">Expenses</a>
+        <a href="/set-budget">Budgets</a>
+        <a href="#" onclick="confirmLogout()">Logout</a>
+
+    </div>
+</div>
+
+<!-- PAGE CONTENT -->
+<div class="page">
+
+    <div class="page-header">
+        <div>
+            <h2>All Expenses</h2>
+            <p class="subtitle">View and manage your expenses</p>
+        </div>
+
+        <a href="/add-expense" class="btn">+ Add New</a>
+    </div>
+
+    <div class="card">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th>Category</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for e in expenses %}
+                <tr>
+                    <td>{{ e.description }}</td>
+
+                    <td>
+                        <span class="badge {{ e.category|lower }}">
+                            {{ e.category }}
+                        </span>
+                    </td>
+
+                    <td><strong>₹{{ e.amount }}</strong></td>
+
+                    <td>{{ e.expense_date }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+<script>
+function confirmLogout() {
+    if (confirm("Are you sure you want to logout?")) {
+        window.location.href = "/logout";
+    }
+}
+</script>
+
+</body>
+</html>
