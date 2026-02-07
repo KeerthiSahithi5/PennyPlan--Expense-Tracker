@@ -28,26 +28,6 @@ PennyPlan is a full-stack web application designed to help users track daily exp
 - Database: MySQL
 - Charts: Chart.js
 
-## Project Architecture
-PennyPlan/
-├── app.py
-├── db_config.py
-├── requirements.txt
-├── templates/
-│   ├── dashboard.html
-│   ├── expenses.html
-│   ├── add_expense.html
-│   ├── set_budget.html
-│   ├── login.html
-│   └── signup.html
-├── static/
-│   ├── css/
-│   │   └── app.css
-│   └── js/
-│       └── charts.js
-
-
-
 
 ## 🧠 How the Application Works
 
@@ -67,3 +47,35 @@ Users can filter analytics by month dynamically
 2. Install dependencies:
    ```bash
    pip install -r requirements.txt
+3. Configure MySQL Database
+   Create the database and tables:
+        CREATE DATABASE pennyplan;
+        USE pennyplan;
+
+        CREATE TABLE users (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            name VARCHAR(100),
+            email VARCHAR(100) UNIQUE,
+            password VARCHAR(255),
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        );
+
+        CREATE TABLE expenses (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            user_id INT,
+            category VARCHAR(50),
+            amount DECIMAL(10,2),
+            description VARCHAR(255),
+            expense_date DATE
+        );
+
+        CREATE TABLE budgets (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            user_id INT,
+            category VARCHAR(50),
+            monthly_limit DECIMAL(10,2)
+        );
+4. Run the Application
+   python app.py
+
+
